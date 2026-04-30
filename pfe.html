@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urgences & Toxiques | TFE Infirmier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F0F6FA;
+            color: #0A2B36;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+        header {
+            background: rgba(10, 43, 54, 0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 217, 102, 0.3);
+        }
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFD966, #FFAE42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: #B3E4F5;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #F0F6FA;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #FFD966;
+            border-bottom: 2px solid #FFD966;
+            padding-bottom: 5px;
+        }
+        .hero {
+            background: radial-gradient(circle at 10% 30%, #0F3B4A, #06212B);
+            color: white;
+            padding: 5rem 0 4rem;
+            position: relative;
+        }
+        .hero-badge {
+            background: #E67E22;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .hero h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0;
+        }
+        section {
+            padding: 4rem 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(120deg, #0F3B4A, #1A6E7A);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border-left: 5px solid #E67E22;
+            padding-left: 1.2rem;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.05);
+            border: 1px solid #DCEFF5;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        .card i {
+            font-size: 2.5rem;
+            color: #E67E22;
+            margin-bottom: 1rem;
+        }
+        .step-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        .step {
+            background: white;
+            border-radius: 40px;
+            padding: 1.2rem 1.5rem;
+            width: 260px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.05);
+            border: 1px solid #DCEFF5;
+        }
+        .step p {
+            font-size: 0.85rem;
+            font-weight: normal;
+            margin-top: 8px;
+            color: #4a6270;
+        }
+        .badge-drug {
+            background: #0F3B4A;
+            color: white;
+            border-radius: 60px;
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            margin: 0.4rem;
+            font-size: 0.85rem;
+        }
+        .conseil-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .conseil-card {
+            background: linear-gradient(135deg, #fff, #FDF8F0);
+            border-left: 4px solid #E67E22;
+            border-radius: 20px;
+            padding: 1.3rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+        .conseil-card:hover {
+            transform: translateX(5px);
+        }
+        .conseil-card h3 {
+            color: #E67E22;
+            margin-bottom: 0.6rem;
+            font-size: 1.1rem;
+        }
+        .conseil-card p {
+            font-size: 0.9rem;
+            color: #2c4b5c;
+        }
+        .tfe-depot {
+            background: linear-gradient(135deg, #E8F0F5, #ffffff);
+            border-radius: 48px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px dashed #E67E22;
+            margin-top: 1rem;
+        }
+        .tfe-depot i {
+            font-size: 3rem;
+            color: #E67E22;
+            margin-bottom: 1rem;
+        }
+        .btn-depot {
+            background: #E67E22;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: 0.2s;
+        }
+        .btn-depot:hover {
+            background: #0F3B4A;
+        }
+        .quiz-modern {
+            background: white;
+            border-radius: 48px;
+            padding: 2rem;
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.1);
+        }
+        .quiz-question {
+            background: #F7FDFF;
+            margin-bottom: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #CEE4ED;
+        }
+        @media (max-width: 700px) {
+            .quiz-question { flex-direction: column; align-items: flex-start; gap: 10px; border-radius: 28px; }
+            .hero h2 { font-size: 1.6rem; }
+            .nav-flex { flex-direction: column; gap: 10px; }
+            .step { width: 100%; }
+        }
+        .btn-glow {
+            background: #0F3B4A;
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-weight: 700;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1rem;
+        }
+        .btn-glow:hover {
+            background: #E67E22;
+        }
+        footer {
+            background: #06212B;
+            color: #BCE0ED;
+            text-align: center;
+            padding: 2rem;
+        }
+        a {
+            color: #E67E22;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-flex">
+        <div class="logo">
+            <h1><i class="fas fa-syringe"></i> ToxiUrgences</h1>
+            <p>TFE • Infirmiers face aux intoxications aiguës et aux substances psychotropes</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#intro">Présentation</a></li>
+            <li><a href="#pec">Prise en charge</a></li>
+            <li><a href="#conseils">Conseils</a></li>
+            <li><a href="#tfe">Mon TFE</a></li>
+            <li><a href="#quiz">Évaluation</a></li>
+        </ul>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="container">
+        <div class="hero-badge"><i class="fas fa-flask"></i> URGENCES & ADDICTOLOGIE 2026</div>
+        <h2>Connaissance & attitude des infirmiers d'urgence<br>à la prise en charge des patients en état<br>d'intoxication éthylique aiguë et aux substances psychotropes</h2>
+    </div>
+</div>
+
+<section id="intro">
+    <div class="container">
+        <div class="section-title"><i class="fas fa-brain"></i> Présentation du sujet & Enjeux cliniques</div>
+        <div class="card-grid">
+            <div class="card">
+                <i class="fas fa-chart-line"></i>
+                <h3>État des lieux</h3>
+                <p>Environ 35% des passages aux urgences sont liés à une intoxication alcoolique ou à des psychotropes. Les infirmiers constituent la première ligne d'accueil, mais leurs connaissances restent hétérogènes.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Attitudes soignantes</h3>
+                <p>L'attitude infirmière influence directement la compliance, la sécurité et la réorientation du patient. Stigmatisation ou bienveillance ? Notre TFE mesure ces paramètres.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-bullseye"></i>
+                <h3>Objectif de recherche</h3>
+                <p>Identifier les lacunes cognitives et proposer un programme de formation standardisé "urgence & addictions" pour une prise en charge de qualité.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="pec" style="background: #EFF5F8;">
+    <div class="container">
+        <div class="section-title"><i class="fas fa-stethoscope"></i> Prise en charge infirmière</div>
+        <div class="step-grid">
+            <div class="step"><i class="fas fa-tachometer-alt fa-2x"></i><br>1. Évaluation initiale<br><p>Glasgow, constantes, glycémie capillaire, recherche de traumatismes associés</p></div>
+            <div class="step"><i class="fas fa-microscope"></i><br>2. Détection toxidromique<br><p>Myosis/ mydriase, réflexes, température, recherche de points d'injection</p></div>
+            <div class="step"><i class="fas fa-hand-holding-heart"></i><br>3. Approche relationnelle<br><p>Communication non jugeante, écoute active, respect de la dignité du patient</p></div>
+            <div class="step"><i class="fas fa-medkit"></i><br>4. Traitement symptomatique<br><p>Antidotes (Naloxone, Flumazénil), réhydratation, sédation si nécessaire</p></div>
+            <div class="step"><i class="fas fa-chalkboard-user"></i><br>5. Orientation et suivi<br><p>Lien avec addictologie, éducation thérapeutique, prévention des récidives</p></div>
+        </div>
+        <div style="margin-top: 2rem; background: white; border-radius: 40px; padding: 1.5rem; text-align: center;">
+            <i class="fas fa-dna fa-2x" style="color:#E67E22;"></i>
+            <h3 style="margin: 0.5rem 0;">Substances les plus fréquentes aux urgences</h3>
+            <div>
+                <span class="badge-drug"><i class="fas fa-wine-bottle"></i> Éthanol</span>
+                <span class="badge-drug"><i class="fas fa-smoking"></i> Cannabis</span>
+                <span class="badge-drug"><i class="fas fa-tablets"></i> Benzodiazépines</span>
+                <span class="badge-drug"><i class="fas fa-capsules"></i> Amphétamines</span>
+                <span class="badge-drug"><i class="fas fa-syringe"></i> Opiacés</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section CONSEILS : 10 conseils avec explication DU/DIT -->
+<section id="conseils">
+    <div class="container">
+        <div class="section-title"><i class="fas fa-lightbulb"></i> 10 conseils pour améliorer connaissance & attitude</div>
+        <div class="conseil-grid">
+            <div class="conseil-card"><h3><i class="fas fa-graduation-cap"></i> 1. Formation continue</h3><p>Suivez un <strong>DU (Diplôme Universitaire)</strong> ou un <strong>DIT (Diplôme Inter-Universitaire)</strong> en addictologie et toxicologie. Une formation semestrielle améliore significativement l'identification des syndromes de sevrage.</p></div>
+            <div class="conseil-card"><h3><i class="fas fa-comments"></i> 2. Communication bienveillante</h3><p>Utilisez un langage non stigmatisant : "personne souffrant d'addiction" plutôt que "toxicomane". L'écoute active réduit l'agressivité.</p></div>
+            <div class="conseil-card"><h3><i class="fas fa-chalkboard"></i> 3. Utiliser des outils validés</h3><p>Apprenez les échelles : Glasgow, MEWS, CIWA-Ar (sevrage alcoolique). Ces outils objectivent l'état clinique.</p></div>
+            <div class="conseil-card"><h3><i class="fas fa-hand-holding-heart"></i> 4. Intelligence émotionnelle</h3><p>Ne pas prendre personnellement les comportements d'agitation. Gestion du stress par des techniques de respiration.</p></div>
+            <div class="conseil-card"><h3><i class="fas fa-users"></i> 5. Travail pluridisciplinaire</h3><p>Impliquez addictologues, psychologues et assistantes sociales dès l'accueil pour une prise en charge globale.</p></div>
+            <div class="conseil-card"><h3><i class="fas fa-book-open"></i> 6. Veille documentaire</h3><p>Consultez les recommandations HAS et SRLF. Tenez-vous informé des nouvelles molécules psychoactives (NPS).</p></div>
+            <div class="conseil-card"><h3><i class="fas fa-syringe"></i> 7. Maîtrise des antidotes</h3><p>Connaissez les indications de la naloxone (opiacés) et du flumazénil (benzodiazépines) ainsi que leurs précautions d'emploi.</p></div>
+            <div class="conseil-card"><h3><i class="fas fa-heartbeat"></i> 8. Dépistage systématique</h3><p>Proposez un dépistage des addictions chez tout patient consultant pour un motif traumatique ou récurrent aux urgences.</p></div>
+            <div class="conseil-card"><h3><i class="fas fa-chart-line"></i> 9. Évaluation des pratiques</h3><p>Participez à des audits cliniques pour mesurer vos attitudes et les faire évoluer positivement.</p></div>
+            <div class="conseil-card"><h3><i class="fas fa-calendar-alt"></i> 10. Simulation en équipe</h3><p>Organisez des séances de simulation sur la gestion d'agitation toxique ou de surdose pour améliorer les réflexes collectifs.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION DÉPÔT TFE -->
+<section id="tfe">
+    <div class="container">
+        <div class="section-title"><i class="fas fa-file-alt"></i> Dépôt de mon Travail de Fin d'Études (TFE)</div>
+        <div class="tfe-depot">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Espace réservé pour votre TFE</h3>
+            <p>Une fois votre mémoire terminé, vous pourrez le déposer ici.<br>Format accepté : PDF (max 10 Mo)</p>
+            <button class="btn-depot" onclick="alert('📄 Fonctionnalité disponible bientôt. Place réservée pour votre TFE.')"><i class="fas fa-file-pdf"></i> Déposer mon TFE (PDF)</button>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: #888;"><i class="fas fa-info-circle"></i> Cette section sera activée lorsque vous aurez finalisé votre mémoire.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Questionnaire à 10 questions -->
+<section id="quiz" style="background: #E7F0F5;">
+    <div class="container">
+        <div class="section-title"><i class="fas fa-clipboard-list"></i> Auto-évaluation des connaissances (10 questions)</div>
+        <div class="quiz-modern">
+            <p><strong>Testez vos connaissances :</strong> Répondez aux 10 questions ci-dessous</p>
+            <form id="quizForm">
+                <div class="quiz-question"><span>1️⃣ Intoxication éthylique, Glasgow 14, agité. Priorité ?</span><div><label><input type="radio" name="q1" value="1"> Glycémie + Vitamine B1</label> <label><input type="radio" name="q1" value="0"> Contentions immédiates</label></div></div>
+                <div class="quiz-question"><span>2️⃣ Le delirium tremens survient généralement ?</span><div><label><input type="radio" name="q2" value="1"> 48-96h après le dernier verre</label> <label><input type="radio" name="q2" value="0"> Dans les 6 premières heures</label></div></div>
+                <div class="quiz-question"><span>3️⃣ Antidote des benzodiazépines ?</span><div><label><input type="radio" name="q3" value="1"> Flumazénil (avec précaution)</label> <label><input type="radio" name="q3" value="0"> Naloxone</label></div></div>
+                <div class="quiz-question"><span>4️⃣ Attitude non stigmatisante ?</span><div><label><input type="radio" name="q4" value="1"> "Personne souffrant d'addiction"</label> <label><input type="radio" name="q4" value="0"> "Encore un toxico"</label></div></div>
+                <div class="quiz-question"><span>5️⃣ Le sevrage alcoolique sévère peut être mortel ?</span><div><label><input type="radio" name="q5" value="1"> Vrai, risque de complications neurologiques</label> <label><input type="radio" name="q5" value="0"> Faux, bénin</label></div></div>
+                <div class="quiz-question"><span>6️⃣ Formation spécifique en toxicologie d'urgence ?</span><div><label><input type="radio" name="q6" value="1"> Oui, dans les 2 dernières années</label> <label><input type="radio" name="q6" value="0"> Non ou jamais</label></div></div>
+                <div class="quiz-question"><span>7️⃣ Quel est le geste prioritaire devant un coma éthylique ?</span><div><label><input type="radio" name="q7" value="1"> Protection des voies aériennes + oxygène</label> <label><input type="radio" name="q7" value="0"> Attendre le réveil spontané</label></div></div>
+                <div class="quiz-question"><span>8️⃣ La vitamine B1 (thiamine) est administrée systématiquement ?</span><div><label><input type="radio" name="q8" value="1"> Oui, pour prévenir l'encéphalopathie de Gayet-Wernicke</label> <label><input type="radio" name="q8" value="0"> Non, seulement si carence avérée</label></div></div>
+                <div class="quiz-question"><span>9️⃣ Face à une agitation liée aux psychostimulants, l'attitude recommandée ?</span><div><label><input type="radio" name="q9" value="1"> Environnement calme + approche verbale apaisante</label> <label><input type="radio" name="q9" value="0"> Content physique systématique</label></div></div>
+                <div class="quiz-question"><span>🔟 La naloxone est l'antidote de laquelle de ces intoxications ?</span><div><label><input type="radio" name="q10" value="1"> Opiacés (héroïne, morphine)</label> <label><input type="radio" name="q10" value="0"> Benzodiazépines</label></div></div>
+            </form>
+            <button type="button" id="btnScore" class="btn-glow"><i class="fas fa-chart-simple"></i> Voir mon score & feedback</button>
+            <div id="scoreDisplay" style="margin-top: 1.5rem; padding: 1rem; border-radius: 32px; background: #F2F9F5; display: none;"></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p><i class="fas fa-graduation-cap"></i> TFE Sciences Infirmières 2026 | Intoxications éthylique & psychotropes</p>
+        <p>📧 contact.recherche.toxi@infirmiers.tn | Étude approuvée par le CER</p>
+        <p>🚑 « Soigner sans préjuger, former pour transformer »</p>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('btnScore').addEventListener('click', function() {
+        let total = 0;
+        for(let i=1; i<=10; i++) {
+            let radios = document.getElementsByName('q'+i);
+            for(let r of radios) {
+                if(r.checked && r.value === "1") { total++; break; }
+            }
+        }
+        let percent = (total/10)*100;
+        let msg = "";
+        if(percent >= 80) msg = "🏆 Excellent ! Vous maîtrisez les bonnes pratiques. Continuez à former vos collègues.";
+        else if(percent >= 60) msg = "📚 Bonnes bases, améliorez certains points avec nos conseils ci-dessus.";
+        else if(percent >= 40) msg = "⚠️ Des lacunes importantes. Consultez la section 'Conseils' pour progresser rapidement.";
+        else msg = "🆘 Besoin urgent de formation. Contactez votre service formation continue.";
+        let div = document.getElementById('scoreDisplay');
+        div.style.display = "block";
+        div.innerHTML = `<strong>Score : ${total}/10 (${Math.round(percent)}%)</strong><br><br>${msg}<br><br><small>📊 Moyenne attendue des infirmiers d'urgence : 7/10 après formation.</small>`;
+        div.scrollIntoView({ behavior: 'Good' });
+    });
+</script>
+
+</body>
+</html>
